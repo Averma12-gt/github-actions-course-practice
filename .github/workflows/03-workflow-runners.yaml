@@ -1,0 +1,28 @@
+name: 03-workflow-runners
+
+on:
+  push:
+  - main
+  workflow_dispatch:
+  - main
+
+jobs:
+   job1:
+    name: ubuntu-echo 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show OS 
+        run: echo "This job is running on an Ubuntu runner.\n $RUNNER_OS"
+
+   job2:
+    name: windows-echo 
+    runs-on: windows-latest
+    steps:
+      - name: Show OS 
+        run: echo "This job is running on an windows runner.\n $RUNNER_OS"
+   job3:
+    name: mac-echo
+    runs-on: macos-latest
+    steps:
+      - name: Show OS
+        run: echo "This job is running on an MAC-OS runner.\n $RUNNER_OS"
